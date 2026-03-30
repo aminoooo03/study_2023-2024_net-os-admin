@@ -1,0 +1,482 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  english,
+  russian,
+  12pt,
+  a4paper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+\ifLuaTeX
+\usepackage[bidi=basic,provide=*]{babel}
+\else
+\usepackage[bidi=default,provide=*]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[style=gost-numeric,backend=biber,langhook=extras,autolang=other*]{biblatex}
+\addbibresource{bib/cite.bib}
+
+\usepackage[]{csquotes}
+
+\usepackage{indentfirst}
+\usepackage{float}
+\floatplacement{figure}{H}
+\IfFileExists{plex-otf.sty}{
+  %% Full TeXlive
+  \usepackage[
+    % math,
+    RM={Scale=0.94},SS={Scale=0.94},SScon={Scale=0.94},TT={Scale=MatchLowercase,FakeStretch=0.9},
+    DefaultFeatures={Ligatures=Common}
+  ]{plex-otf}
+  % \usepackage[Scale=MatchUppercase]{juliamono}
+}{
+  %% TinyTeX
+  \usepackage{libertine}
+}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Содержание}
+\else
+  \newcommand\contentsname{Содержание}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Список иллюстраций}
+\else
+  \newcommand\listfigurename{Список иллюстраций}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Список таблиц}
+\else
+  \newcommand\listtablename{Список таблиц}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Рисунок}
+\else
+  \newcommand\figurename{Рисунок}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Таблица}
+\else
+  \newcommand\tablename{Таблица}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Список}
+\newcommand*\listoflistings{\listof{codelisting}{Листинги}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Отчет о выполнении лабораторной работы},
+  pdfauthor={Накова Амина Михайловна},
+  pdflang={ru-RU},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Отчет о выполнении лабораторной работы}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Лабораторная работа 15}
+\author{Накова Амина Михайловна}
+\date{}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Содержание}
+{
+\setcounter{tocdepth}{1}
+\tableofcontents
+}
+\listoffigures
+\listoftables
+
+\setstretch{1.5}
+\chapter{Цель
+работы}\label{ux446ux435ux43bux44c-ux440ux430ux431ux43eux442ux44b}
+
+Целью данной работы является получение навыков по работе с журналами
+системных событий.
+
+\chapter{Задание}\label{ux437ux430ux434ux430ux43dux438ux435}
+
+Загрузим нашу операционную систему и перейдём в рабочий каталог с
+проектом: cd /var/tmp/amina Далее запустим виртуальную машину server
+make server-up На виртуальной машине server войдём под нашим
+пользователем и откроем терминал. Далее перейдём в режим
+суперпользователя(рис.~\ref{fig-001}).
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/1.png}
+
+}
+
+\caption{\label{fig-001}Переход в режим суперпользователя и создание в
+каталоге /etc/ssl каталога private.}
+
+\end{figure}%
+
+Сгенерируем ключ (рис.~\ref{fig-002}) и сертификат (рис.~\ref{fig-003}),
+используя следующую команду: openssl req -x509 -nodes -newkey rsa:2048
+-keyout www.amina.net.key -out www.amina.net.crt mv www.amina.net.crt
+/etc/pki/tls/certs:
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/2.png}
+
+}
+
+\caption{\label{fig-002}Генерация ключа.}
+
+\end{figure}%
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/3.png}
+
+}
+
+\caption{\label{fig-003}Генерация сертификата.}
+
+\end{figure}%
+
+Для перехода веб-сервера на функционирование через протокол HTTPS
+требуется изменить его конфигурационный файл. Для этого перейдём в
+каталог с конфигурационными файлами({[}рис.@fig-004{]})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/4.png}
+
+}
+
+\caption{\label{fig-004}Открытие каталога с конфигурационными файлами.}
+
+\end{figure}%
+
+Откроем на редактирование файл /etc/httpd/conf.d/www.amina.net.conf и
+заменим его содержимое на то, которое дано нам в лабораторной работе
+Внесём изменения в настройки межсетевого экрана на сервере, разрешив
+работу с https firewall-cmd --list-services firewall-cmd --get-services
+firewall-cmd --add-service=https firewall-cmd --add-service=https
+--permanent firewall-cmd --reload(рис.~\ref{fig-005})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/5.png}
+
+}
+
+\caption{\label{fig-005}Внесение изменений в настройки межсетевого
+экрана на сервере, разрешив работу с https}
+
+\end{figure}%
+
+Перезапуск веб-сервера.(рис.~\ref{fig-006})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/6.png}
+
+}
+
+\caption{\label{fig-006}Перезапустим веб-сервер}
+
+\end{figure}%
+
+На виртуальной машине client в строке браузера введём название
+веб-сервера www.amina.net и убедимся, что произошло автоматическое
+переключение на работу по протоколу HTTPS (Рис. 1.9). На открывшейся
+странице с сообщением о незащищённости соединения нажмём кнопку
+«Дополнительно», затем добавим адрес нашего сервера в постоянные
+исключения. Затем просмотрим содержание сертификата.(рис.~\ref{fig-007})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/7.png}
+
+}
+
+\caption{\label{fig-007}Открытие веб-сервера www.amina.net и
+автоматическое переключение на работу по протоколу HTTPS.}
+
+\end{figure}%
+
+Установим пакеты для работы с PHP(рис.~\ref{fig-008}).
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/8.png}
+
+}
+
+\caption{\label{fig-008}Установка пакетов для работы с PHP.}
+
+\end{figure}%
+
+В каталоге /var/www/html/www.amina.net заменим файл index.html на
+index.php следующего содержания(рис.~\ref{fig-009})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/9.png}
+
+}
+
+\caption{\label{fig-009}Замена файла index.html на index.php с
+содержанием из лабораторной работы.}
+
+\end{figure}%
+
+Скорректируем права доступа в каталог с веб-контентом: chown -R
+apache:apache /var/www 7 После чего восстановим контекст безопасности в
+SELinux: restorecon -vR /etc restorecon -vR /var/www И перезапустим
+HTTP-сервер(рис.~\ref{fig-010})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/10.png}
+
+}
+
+\caption{\label{fig-010}. Корректировка прав доступа в каталог с
+веб-контентом, восстановление контекста безопасности в SELinux и
+перезапуск HTTP-сервера.}
+
+\end{figure}%
+
+На виртуальной машине client в строке браузера введём название
+веб-сервера www.amina.net и убедимся, что будет выведена страница с
+информацией об используемой на веб-сервере версии
+PHP(рис.~\ref{fig-011})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/11.png}
+
+}
+
+\caption{\label{fig-011}Проверка вывода страницы с информацией об
+используемой на веб-сервере версии PHP.}
+
+\end{figure}%
+
+На виртуальной машине server перейдём в каталог для внесения изменений в
+настройки внутреннего окружения /vagrant/provision/server/http и в
+соответствующие каталоги скопируем конфигурационные
+файлы(рис.~\ref{fig-012})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/12.png}
+
+}
+
+\caption{\label{fig-012}Внесение изменений в настройки внутреннего
+окружения /vagrant/provision/server/http и копирование конфигурационных
+файлов в каталоги.}
+
+\end{figure}%
+
+В имеющийся скрипт /vagrant/provision/server/http.sh внесём изменения,
+добавив установку PHP и настройку межсетевого экрана, разрешающую
+работать с https(рис.~\ref{fig-013})
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{image/13.png}
+
+}
+
+\caption{\label{fig-013}Внесение изменений в скрипт
+/vagrant/provision/server/http.sh, добавив установку PHP и настройку
+межсетевого экрана, разрешающую работать с https.}
+
+\end{figure}%
+
+На виртуальной машине server перейдём в каталог для внесения изменений в
+настройки внутреннего окружения /vagrant/provision/server/, создадим в
+нём каталог http, в который поместим в соответствующие подкаталоги
+конфигурационные файлы HTTP-сервера. Теперь заменим конфигурационные
+файлы DNS-сервера. В каталоге /vagrant/provision/server создадим
+исполняемый файл http.sh
+
+\chapter{Выводы}\label{ux432ux44bux432ux43eux434ux44b}
+
+В ходе выполнения лабораторной работы были приобретены практические
+навыки по расширенному конфигурированию HTTP-сервера Apache в части
+безопасности и возможности использования PHP.
+
+\chapter{Ответы на контрольные
+вопросы}\label{ux43eux442ux432ux435ux442ux44b-ux43dux430-ux43aux43eux43dux442ux440ux43eux43bux44cux43dux44bux435-ux432ux43eux43fux440ux43eux441ux44b}
+
+В чём отличие HTTP от HTTPS? -- Отличие HTTP от HTTPS: HTTP (HyperText
+Transfer Protocol) -- это протокол передачи данных, который используется
+для передачи информации между клиентом (например, веб-браузером) и
+сервером. Однако он не обеспечивает шифрование данных, что делает их
+уязвимыми к перехвату злоумышленниками. HTTPS (HyperText Transfer
+Protocol Secure) - это расширение протокола HTTP с добавлением
+шифрования, обеспечивающее безопасную передачу данных между клиентом и
+сервером. Протокол HTTPS использует SSL (Secure Sockets Layer) или более
+современный TLS (Transport Layer Security) для шифрования данных. 2.
+Каким образом обеспечивается безопасность контента веб-сервера при
+работе через HTTPS? -- Обеспечение безопасности контента веб-сервера при
+работе через HTTPS: Шифрование данных: при использовании HTTPS данные,
+передаваемые между клиентом и сервером, шифруются, что делает их
+невозможными для прочтения злоумышленниками, перехватывающими трафик.
+Идентификация сервера: сервер предоставляет цифровой сертификат,
+подтверждающий его легитимность. Этот сертификат выдается
+сертификационным центром и содержит информацию о владельце сертификата,
+публичный ключ для шифрования и подпись, подтверждающую подлинность Что
+такое сертификационный центр? Приведите пример. - Сертификационный
+центр: Определение: сертификационный центр (Центр сертификации) - это
+доверенная сторона, которая выдает цифровые сертификаты, подтверждающие
+подлинность владельца сертификата. Пример: Одним из известных
+сертификационных центров является \enquote{Let's Encrypt}. Он
+предоставляет бесплатные SSL сертификаты, которые используются для
+обеспечения безопасного соединения на множестве веб-сайтов. Владельцы
+веб-сайтов могут получить сертификат от Let's Encrypt, чтобы обеспечить
+шифрование и подтвердить свою легитимность в онлайн-среде
+
+
+\printbibliography
+
+
+
+\end{document}

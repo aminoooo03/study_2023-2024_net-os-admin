@@ -1,0 +1,128 @@
+---
+lang: ru-RU
+title: Администрирование сетевых подсистем
+subtitle: Лабораторная работа №2 — Настройка DNS-сервера (BIND)
+author:
+  - Накова Амина
+institute:
+  - Российский университет дружбы народов, Москва, Россия
+date: 26 февраля 2026
+
+toc: false
+slide_level: 2
+aspectratio: 169
+section-titles: true
+theme: metropolis
+header-includes:
+ - \metroset{progressbar=frametitle,sectionpage=progressbar,numbering=fraction}
+---
+
+# Цель работы
+
+## Цель лабораторной работы
+
+Приобретение практических навыков по установке и конфигурированию DNS-сервера, усвоение принципов работы системы доменных имён.
+
+# Выполнение работы
+
+## Установка BIND и bind-utils
+
+![Переход в root и установка bind/bind-utils](image/1.png){ width=80% }
+
+## Проверка DNS-запроса через dig
+
+![Результат dig www.yandex.ru](image/2.png){ width=80% }
+
+## Файл конфигурации резолвера
+
+![Файл resolv.conf](image/3.png){ width=80% }
+
+## Базовая конфигурация named
+
+![Фрагмент named.conf](image/4.png){ width=80% }
+
+## Проверка root hints
+
+![Запрос к root-серверу](image/5.png){ width=80% }
+
+## Стандартная зона localhost
+
+![Зона localhost (A и AAAA)](image/6.png){ width=80% }
+
+## Обратная запись localhost
+
+![Зона localhost (PTR)](image/8.png){ width=80% }
+
+## Запуск named и автозапуск
+
+![Запуск службы named](image/8.png){ width=80% }
+
+## dig через локальный сервер
+
+![Результат dig @127.0.0.1](image/9.png){ width=80% }
+
+## DNS по умолчанию через NetworkManager
+
+![Проверка resolv.conf](image/10.png){ width=80% }
+
+## Разрешение запросов из внутренней сети
+
+![Фрагмент named.conf](image/11.png){ width=80% }
+
+## Контроль, что named слушает UDP/53
+
+![Проверка lsof](image/12.png){ width=80% }
+
+## Подготовка прямой и обратной зон
+
+![Редактирование named.conf: listen-on/allow-query](image/13.png){ width=80% }
+
+## Копирование шаблона зон и переименование
+
+![Копирование шаблона зон](image/14.png){ width=80% }
+
+## Подключение файла зон в named.conf
+
+![Подключение include "/etc/named/esoputnikov.net";](image/15.png){ width=80% }
+
+## Прямая зона esoputnikov.net
+
+![Прямая зона](image/16.png){ width=80% }
+
+## Обратная зона 1.168.192.in-addr.arpa
+
+![Обратная зона](image/17.png){ width=80% }
+
+## Права, SELinux и перезапуск named
+
+![Настройка SELinux](image/18.png){ width=80% }
+
+## Проверка загрузки зон в журнале
+
+![Журнал запуска named](image/19.png){ width=80% }
+
+## Проверка A-записи ns.esoputnikov.net
+
+![Результат dig ns.esoputnikov.net](image/20.png){ width=80% }
+
+## Проверка записей зоны утилитой host
+
+![Проверка host](image/21.png){ width=80% }
+
+## Скрипт dns.sh
+
+![Скрипт dns.sh](image/22.png){ width=80% }
+
+## Подключение dns.sh в Vagrantfile
+
+![Изменение Vagrantfile](image/23.png){ width=80% }
+
+# Выводы
+
+## Итоги работы
+
+В ходе работы выполнена настройка кэширующего и первичного DNS-сервера на базе BIND.
+
+Произведена конфигурация `named.conf`, созданы и настроены прямая и обратная DNS-зоны, заданы SOA/NS/A/PTR-записи. Обеспечена работа сервера для узлов внутренней сети, настроены параметры прослушивания интерфейсов и правила межсетевого экрана.
+
+Выполнена проверка работы DNS с использованием `dig` и `host`. Реализована автоматизация развёртывания через provisioning-скрипт `dns.sh`, подключённый в `Vagrantfile`.
